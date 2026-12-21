@@ -1,22 +1,22 @@
 from datetime import datetime
 from typing import Literal
-from pydantic import baseModel, Field
+from pydantic import BaseModel, Field
 
-class LogEntry(baseModel):
+class LogEntry(BaseModel):
     level: str
     message: str = Field(max_length=2000)
     t: float
 
-class Issue(baseModel):
+class Issue(BaseModel):
     severity: Literal['low', 'medium', 'high']
     title: str
     evidence: list[int]
 
-class Report(baseModel):
+class Report(BaseModel):
     summary: str
     issues: list[Issue]
 
-class SessionCreate(baseModel):
+class SessionCreate(BaseModel):
     game_name: str = Field(min_length=1, max_length=100)
     scene: str
     duration_s: float = Field(gt=0)
@@ -24,7 +24,7 @@ class SessionCreate(baseModel):
     min_fps: float = Field(gt=0)
     logs: list[LogEntry] = Field(default_factory=list, max_length=2000)
 
-class SessionSummary(baseModel):
+class SessionSummary(BaseModel):
     id: int
     game_name: str
     scene: str
@@ -35,6 +35,6 @@ class SessionSummary(baseModel):
     created_at: datetime
     model_config = {'from_attributes': True}
 
-class SessionDetail(baseModel):
+class SessionDetail(BaseModel):
     logs: list[LogEntry]
     report: Report | None = None
