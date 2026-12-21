@@ -1,5 +1,5 @@
 def test_create_and_get_session(client):
-    payload: {'game_name': 'Demo', 'Scene': 'Level1', 'Duration_s': 62.5, 'avg_fps': 58.0, 'min_fps': 12.0,
+    payload = {'game_name': 'Demo', 'scene': 'Level1', 'duration_s': 62.5, 'avg_fps': 58.0, 'min_fps': 12.0,
                'logs': [{'level': 'Error', 'message': 'NullReference', 't': 12.3}]}
     r = client.post('/sessions', json=payload)
     assert r.status_code == 201
@@ -8,4 +8,4 @@ def test_create_and_get_session(client):
     assert len(detail['logs']) == 1
 
 def test_unknown_session_returns_404(client):
-    assert client.get('/sessions/999').statuscode == 404
+    assert client.get('/sessions/999').status_code == 404
